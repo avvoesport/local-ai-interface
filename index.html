@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local AI Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" onclick="newChat()">
+                    <i class="fa-solid fa-plus"></i> New chat
+                </button>
+            </div>
+
+            <!-- Project Selector -->
+            <div class="project-section">
+                <p class="section-title">Project</p>
+                <div class="project-selector" id="project-selector">
+                    <div class="project-input-row">
+                        <input type="text" id="project-path" placeholder="C:\path\to\project" />
+                        <button class="project-set-btn" onclick="setProject()"><i class="fa-solid fa-folder-open"></i></button>
+                    </div>
+                    <div class="project-status" id="project-status">No project set</div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <p class="section-title">Recent</p>
+                <ul class="chat-history" id="chat-history">
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <button class="icon-btn"><i class="fa-solid fa-gear"></i> Settings</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="model-selector">
+                    <span>Qwen2.5 Coder 3B</span> <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="project-badge" id="project-badge" style="display:none;">
+                    <i class="fa-solid fa-folder"></i> <span id="project-badge-name"></span>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Welcome Screen (visible initially) -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <h1>Hello, I'm your Local AI</h1>
+                    <p>Set a project folder and start coding</p>
+                    
+                    <div class="action-chips">
+                        <button class="chip" onclick="startChat('List all files in the project and give me an overview of the codebase.')">
+                            <i class="fa-solid fa-folder-tree"></i>
+                            Explore project
+                        </button>
+                        <button class="chip" onclick="startChat('Let\'s have a chat')">
+                            <i class="fa-solid fa-comments"></i>
+                            Chat
+                        </button>
+                        <button class="chip" onclick="startChat('Search the project for any bugs or issues and suggest fixes.')">
+                            <i class="fa-solid fa-bug"></i>
+                            Find bugs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat messages will be injected here -->
+                <div class="messages-wrapper" id="messages-wrapper"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-box">
+                    <button class="attach-btn"><i class="fa-solid fa-paperclip"></i></button>
+                    <textarea id="user-input" placeholder="Ask anything..."></textarea>
+                    <button class="send-btn" id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div class="disclaimer">
+                    Local AI can make mistakes. Consider verifying important information.
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
